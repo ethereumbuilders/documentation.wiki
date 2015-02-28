@@ -6,8 +6,9 @@ There is only one way to interact with the blockchain and that is by sending tra
 Once again I have created a html template, with space for you to fill in the required javascript:
 
 
-<!DOCTYPE html>
-<html lang="en">
+`<!DOCTYPE html>`
+
+`<html lang="en">`
 	<head>
 		<meta charset="UTF-8">
 		<title>JSAPI_1.html</title>
@@ -57,7 +58,7 @@ Once again I have created a html template, with space for you to fill in the req
 			Put in addresses prefixed with '0x' and hit 'Send transaction'
 		</div>
 	</body>
-</html>
+</html>`
 
 Copy-paste the above into a html file, save it somewhere in your workspace and open it up in Alethzero. You should see something like this:
 
