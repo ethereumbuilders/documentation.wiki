@@ -49,7 +49,7 @@ We are going to be using the below html / JavaScript template and we will add ne
 
 Take the above and paste it into your preferred text editor and save it as a html file somewhere convenient. Now open Alethzero and use the browser to navigate to it. You should see the below:
 
-Screen Shot 2015-02-27 at 11.17.39 (2)
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-11-17-39-2.png)
 
 We have listed several pieces of information; Coinbase Address, Balance, Latest Block Number, etc.. – currently they are all blank, and we will use our JavaScript bindings to pull the information from the browser and pass them to the web page.
 
@@ -70,6 +70,7 @@ web3.eth.watch('chain').changed(function(){
   var coinbase = web3.eth.coinbase;
   document.getElementById('coinbase').innerText = coinbase;
 });
+
 We have added a variable ‘coinbase’ to retrieve our coinbase account (the account that we use to mine blocks and send transaction) from the client using web3.eth.coinbase. Once the blockchains state changes the function will modify our web page to display our coinbase account number. This is pretty cool, but not particularly interesting as our coinbase account doesn’t really change that much (only if we add a new account or manually set the coinbase to something else). The web3.eth.balanceAt function returns the balance in ether at a particular address when passed that address in the form of a string. We will use it to display the balance at our coinbase address.
 
 web3.eth.watch('chain').changed(function(){
@@ -78,13 +79,15 @@ web3.eth.watch('chain').changed(function(){
   var balance = web3.eth.balanceAt(coinbase);
   document.getElementById('balance').innerText = balance;
 });
+
 Take a look at the web page in the browser – if you have anything higher than a zero balance you will likely see some thing like this ‘0x678′. This is because the browser returns the account balance as a hexadecimal value – don’t worry we have a built in function web3.toDecimal() to convert it to a decimal:
 
 var balance = web3.eth.balanceAt(coinbase);
   document.getElementById('balance').innerText = web3.toDecimal(balance);
+
 Now your webpage should look more like this:
 
-Screen Shot 2015-02-27 at 11.24.58 (2)
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-11-24-58-2.png)
 
 Because we have placed both our functions inside our web3.eth.watch function whenever a new block is registered, the code is executed again and our web page will be updated. Try mining some more ether and watch it update.
 
@@ -100,6 +103,7 @@ web3.eth.watch('pending').changed(function(){
   var timeStamp = web3.eth.block(blockNumber).timestamp;
   document.getElementById('latestBlockTimestamp').innerText = Date(timeStamp);
 });
+
 Six lines of code are executed when the watch object registers a change the first and second takes the number of the block and inserts it into the webpage. The final four pull parameters from the JSON object ‘result’ and modify the webpage with them (we also use the Object method Date() to convert the timestamp from UTC to human readable date). Reload your webpage and mine a few more blocks – you should see the values update in real time.
 
 Finally, we are going to use the API for a very useful purpose, to pull information from our contracts data storage. For demonstrating this we are first going to make things simple and create a contract initialised with data in its storage:
