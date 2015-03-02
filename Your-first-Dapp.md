@@ -32,11 +32,15 @@ Binaries are available for OSX and Windows [here](https://github.com/ethereum/c
 
 If all went well, you should see something like this after you start Alethzero, depending on your platform and screen resolution:
 
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-28-11-2.png)
+
 If your resolution varies, and not all the interface is visible, manually close all panes in the display by clicking their ‘x’ symbols until they are all gone, resize the screen to fit your resolution and re-add them manually by right clicking just below the title bar (and just to the right of the ‘refresh’ button).
 
 What’s going on here? At the centre of the screen is a browser window, a Webkit view to be exact. You can browse the existing web from there, just like any other browser, try Google for example.
 
 The rest of the panels contain debug and technical information that we’ll make use of a bit later. While useful for developers, this is not a very-user friendly interface, so the final Ethereum browser, tentatively called ‘Mist’ and built on top of the Go Ethereum implementation, will have a completely different look and feel. In fact, it’s likely that once Ethereum is launched, the ether browser will look a bit like this:
+
+![](https://dappsforbeginners.files.wordpress.com/2015/02/mist.png)
 
 The above is a concept of a potential look and feel for the ether browser “Mist” being developed by our Amsterdam team, accessing a Dapp that itself acts as a Dapp store.
 
@@ -128,9 +132,9 @@ amount.
 
 If the balance checks out, the conditional will evaluate to false and the next two lines will subtract the amount being sent from the sender balance:
 
-balances[msg.sender] -= amount;, then add to the balance of the account receiving the tokens: 
+`balances[msg.sender] -= amount;, then add to the balance of the account receiving the tokens: `
 
-balances[receiver] += amount;.
+`balances[receiver] += amount;.`
 
 So now we have a function that will send tokens from the control of one account to another.
 
@@ -174,31 +178,41 @@ Once you are the proud holder of say 15000 Finney’s, you can stop mining. Clic
 
 Reopen the ‘New Transaction’ popup and copy and paste the solidity we wrote earlier within the ‘Data’ textbox. It should look a bit like this:
 
-[![Screen Shot 2015-02-27 at 10.40.40 (2)](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-40-40-2.png?w=788)](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-40-40-2.png) Since we are trying to create a contract and not send ether to another account, you can safely leave all the fields to their default value. We’ll be sending 10,000 gas to the contract priced at 10 Szabo each. An Szabo is another unit of value, equivalent to 0.000001 ether. Since our contract creation code is so simple, we’ll be refunded of the majority of this ether as the saving of the contract will not consume all the gas.
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-40-40-2.png)
+
+Since we are trying to create a contract and not send ether to another account, you can safely leave all the fields to their default value. We’ll be sending 10,000 gas to the contract priced at 10 Szabo each. An Szabo is another unit of value, equivalent to 0.000001 ether. Since our contract creation code is so simple, we’ll be refunded of the majority of this ether as the saving of the contract will not consume all the gas.
 
 If you have any compile errors you may not have copied the contract correctly – the debugger should give you the line and character if it has found an error. If you have pasted the contract correctly, you should two messages in the pane just under your contract code. The first one titled ‘Solidity’ contains what looks like a JavaScript snippet(which we will not be needing today), a list of all executable functions within the contract, and most importantly for us the ABI (Application Byte Interface) of our function ‘sendCoin’. Take this information and copy it to a notepad as you will need it in a moment. The second is a series of assembly-like instructions similar to ‘PUSH2 0x27 0x10 CALLER…’. This is your contracts EVM code, in its compiled form.
 
 Now that your contract is compiled, you just have to press the ‘Execute’ to deploy your contract in the decentralized database.
 
-Since you shouldn’t be mining, it’s likely your contract creation will land in ‘Pending’. Make sure you have the ‘Pending’ pane open and you will see something like this: [![Screen Shot 2015-02-27 at 10.44.08 (2)](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-44-08-2.png?w=788)](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-44-08-2.png)
+Since you shouldn’t be mining, it’s likely your contract creation will land in ‘Pending’. Make sure you have the ‘Pending’ pane open and you will see something like this: 
+
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-44-08-2.png)
 
 After pressing ‘Execute’ in the transact pane make a quick note of the ‘creates’ field for that particular transaction in the ‘pending’ pane, in this particular case, ‘1f530b6b…’ (it will be different for you, as each contract created has a unique ID).
 
 Now that you have a pending contract you will need to commit this to the blockchain by mining a block (On a live network anyone else mining will receive this transaction and attempt to include it in the mining of a successful block). Click mine and wait for the transaction to disappear from the pending pane and for a new entry to appear in the ‘contract’ pane. Turn off mining again and click into your new contract in the contract pane. You should see something like the below:
 
+https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-47-26-2.png
+
 You can see the entry in your contracts data storage from your initial setup showing a key value pair of the SHA3 of your public address and the number ‘10,000’. Everything looks good so we can assume that at the very least our constructor function has been run correctly. Now we wish to test if we can send our tokens to another public key; In order to run our function 
 
 sendCoin we need to send a transaction to the contracts address specifying a ‘To’ address, a ‘value’, and importantly: A function ID in the transactions data array. Locate the transact pane and paste the contracts address into the ‘Address’ box:
 
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-50-40-2.png)
+
 Now in the area where we previously input our code we are going to put first the function id and a recipient address and a value on separate lines. When you sent the contract to the network earlier you should have stored the function ID ‘sendCoin’. Use 0xec6d9353ca85eb80076817fa989f8825e136d55d (my public address on the testnet :p) and any value lower than 10,000. The data should look something like this:
 
-$0x90b98a11  
-0xec6d9353ca85eb80076817fa989f8825e136d55d  
-500
+`x90b98a11  `
+`0xec6d9353ca85eb80076817fa989f8825e136d55d  `
+`500`
 
 Every time you call a function in a contract it will take this form – the 4 byte function ID followed by the functions argument(s) which are padded to 32 bytes automatically. You will see more examples of this in later tutorials.
 
 Click Execute and you should once again see a transaction pending, hit ‘mine’ until you’ve generated a new block and then stop mining. Your contract should now look something like this:
+
+![](https://dappsforbeginners.files.wordpress.com/2015/02/screen-shot-2015-02-27-at-10-51-12-2.png)
 
 **Finally**
 
