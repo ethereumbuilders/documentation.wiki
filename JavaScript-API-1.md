@@ -15,12 +15,9 @@ We are going to be using the below html / JavaScript template and we will add ne
 <script type="text/javascript">
 ///First web3.eth.watch code to monitor coinbase
   
-
 ///Insert your contract address var here:
  
-
 ///Second web3.eth.watch code to monitor block number
-  
 
 </script>
 
@@ -45,7 +42,8 @@ We are going to be using the below html / JavaScript template and we will add ne
 
 </body>
 
-</html>
+</html>`
+
 
 Take the above and paste it into your preferred text editor and save it as a html file somewhere convenient. Now open Alethzero and use the browser to navigate to it. You should see the below:
 
